@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { site } from "@/lib/site";
 
+import { SectionLink } from "./section-link";
+
 export function Hero() {
   const t = useTranslations("hero");
   const root = useRef<HTMLDivElement>(null);
@@ -105,7 +107,7 @@ export function Hero() {
               <a href={`mailto:${site.email}`}>{t("emailMe")}</a>
             </Button>
             <Button asChild variant="outline" className="flex-1 lg:flex-none">
-              <a href="#projects">{t("seeProjects")}</a>
+              <SectionLink section="projects">{t("seeProjects")}</SectionLink>
             </Button>
           </div>
           <dl className="mt-6 flex gap-7 border-t border-border pt-4">

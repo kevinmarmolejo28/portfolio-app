@@ -1,9 +1,9 @@
 "use client";
 
+import { VideoOff } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { VideoOff } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { ProjectMedia as Media } from "@/types";
@@ -14,20 +14,40 @@ interface ProjectMediaProps {
   site?: string;
 }
 
+// Every project sits in the same browser window so screenshots from different sites read as one set.
+function BrowserFrame({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <figure className="overflow-hidden rounded-lg border border-border bg-card">
+      <div className="flex items-center gap-1.5 border-b border-border bg-muted px-3 py-2">
+        <span aria-hidden="true" className="size-2.5 rounded-full bg-border" />
+        <span aria-hidden="true" className="size-2.5 rounded-full bg-border" />
+        <span aria-hidden="true" className="size-2.5 rounded-full bg-border" />
+        <figcaption className="ml-2 truncate font-mono text-caption text-muted-foreground">
+          {label}
+        </figcaption>
+      </div>
+      {children}
+    </figure>
+  );
+}
+
 export function ProjectMedia({ media, title, site }: ProjectMediaProps) {
   const t = useTranslations("projects");
   const [failed, setFailed] = useState(false);
+  const label = site ? new URL(site).host : title;
 
   if (media.kind === "image") {
     return (
-      <Image
-        src={media.src}
-        alt={title}
-        width={media.width}
-        height={media.height}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        className="aspect-[16/10] w-full rounded-lg border border-border object-cover"
-      />
+      <BrowserFrame label={label}>
+        <Image
+          src={media.src}
+          alt={title}
+          width={media.width}
+          height={media.height}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="aspect-[16/10] w-full object-cover object-top"
+        />
+      </BrowserFrame>
     );
   }
 
@@ -51,16 +71,18 @@ export function ProjectMedia({ media, title, site }: ProjectMediaProps) {
   }
 
   return (
-    <video
-      src={media.src}
-      muted
-      loop
-      autoPlay
-      playsInline
-      preload="metadata"
-      aria-label={title}
-      onError={() => setFailed(true)}
-      className="aspect-[16/10] w-full rounded-lg border border-border bg-muted object-cover"
-    />
+    <BrowserFrame label={label}>
+      <video
+        src={media.src}
+        muted
+        loop
+        autoPlay
+        playsInline
+        preload="metadata"
+        aria-label={title}
+        onError={() => setFailed(true)}
+        className="aspect-[16/10] w-full bg-muted object-cover"
+      />
+    </BrowserFrame>
   );
 }
