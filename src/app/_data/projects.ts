@@ -4,8 +4,16 @@ const STORAGE = "https://firebasestorage.googleapis.com/v0/b/kev-portfolio.appsp
 
 export const PROJECTS: Project[] = [
   {
-    id: "interactive-catalog",
+    id: "qr-koala",
     number: "01",
+    key: "qrKoala",
+    media: { kind: "image", src: "/images/projects/qr-koala.webp", width: 1600, height: 843 },
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Firebase", "Stripe"],
+    site: "https://www.qrcode-koala.com",
+  },
+  {
+    id: "interactive-catalog",
+    number: "02",
     key: "interactiveCatalog",
     media: {
       kind: "video",
@@ -15,7 +23,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "block-race",
-    number: "02",
+    number: "03",
     key: "blockRace",
     media: {
       kind: "video",
@@ -25,7 +33,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "hot-rod",
-    number: "03",
+    number: "04",
     key: "hotRod",
     media: {
       kind: "video",
@@ -35,7 +43,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "myfreeqr",
-    number: "04",
+    number: "05",
     key: "myFreeQr",
     media: { kind: "image", src: "/images/projects/myfreeqr.png", width: 2560, height: 1260 },
     technologies: ["HTML", "CSS", "Materialize", "JavaScript", "React", "Firebase"],
@@ -43,7 +51,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "the-nft-generator",
-    number: "05",
+    number: "06",
     key: "nftGenerator",
     media: {
       kind: "image",

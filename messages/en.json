@@ -23,7 +23,7 @@
     "photoAlt": "Kevin Marmolejo Solis",
     "scroll": "Scroll ↓",
     "stats": {
-      "projectsValue": "5",
+      "projectsValue": "6",
       "projectsLabel": "projects",
       "techValue": "20+",
       "techLabel": "technologies",
@@ -46,12 +46,16 @@
   },
   "projects": {
     "title": "Projects",
-    "lead": "Five pieces, from a 3D product catalog to a QR menu service.",
+    "lead": "Six pieces, from a QR code SaaS to a 3D product catalog.",
     "visit": "Visit {host} →",
     "videoError": "The demo video is unavailable. Open the project site instead.",
     "videoErrorNoSite": "The demo video is unavailable.",
     "openSite": "Open site",
     "items": {
+      "qrKoala": {
+        "title": "QR Koala",
+        "description": "QR code generator SaaS: dynamic codes for websites, menus, vCards, Wi-Fi and more, editable after printing, with scan analytics and paid plans."
+      },
       "interactiveCatalog": {
         "title": "Interactive Catalog",
         "description": "3D product catalog for Metálicas Mundial: view each product alone or installed, change colors and read its specifications."
