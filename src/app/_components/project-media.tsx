@@ -51,7 +51,7 @@ export function ProjectMedia({ media, title, site }: ProjectMediaProps) {
     );
   }
 
-  // The demo is hosted elsewhere; when it is gone, say so in one line instead of a blank frame.
+  // If the file ever fails to load, say so in one line instead of a blank frame.
   if (failed) {
     return (
       <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted px-4 py-3">
@@ -74,6 +74,7 @@ export function ProjectMedia({ media, title, site }: ProjectMediaProps) {
     <BrowserFrame label={label}>
       <video
         src={media.src}
+        poster={media.poster}
         muted
         loop
         autoPlay

@@ -1,6 +1,6 @@
 export const site = {
   name: "Kevin Marmolejo Solis",
   email: "kevin.marmolejo.dev@gmail.com",
-  linkedin: "https://www.linkedin.com/in/kevin-marmolejo-dev/",
+  linkedin: "https://www.linkedin.com/in/kevin-marmolejo-s/",
   location: "Cali, Colombia",
 } as const;

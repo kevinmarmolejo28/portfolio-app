@@ -1,5 +1,5 @@
 export type ProjectMedia =
-  | { kind: "video"; src: string }
+  | { kind: "video"; src: string; poster: string }
   | { kind: "image"; src: string; width: number; height: number };
 
 export interface Project {
