@@ -1,0 +1,57 @@
+import type { Project } from "@/types";
+
+const STORAGE = "https://firebasestorage.googleapis.com/v0/b/kev-portfolio.appspot.com/o";
+
+export const PROJECTS: Project[] = [
+  {
+    id: "interactive-catalog",
+    number: "01",
+    key: "interactiveCatalog",
+    media: {
+      kind: "video",
+      src: `${STORAGE}/Taltek.mp4?alt=media&token=994fcf72-1ec5-4328-ae30-1e57db71077b`,
+    },
+    technologies: ["HTML", "CSS", "Three.js", "PHP"],
+  },
+  {
+    id: "block-race",
+    number: "02",
+    key: "blockRace",
+    media: {
+      kind: "video",
+      src: `${STORAGE}/Simulador%20RoboticaForKids.mp4?alt=media&token=c7deab43-bbf6-414a-a1fa-6762a1a76680`,
+    },
+    technologies: ["HTML", "CSS", "Three.js"],
+  },
+  {
+    id: "hot-rod",
+    number: "03",
+    key: "hotRod",
+    media: {
+      kind: "video",
+      src: `${STORAGE}/Hot-Rod1-360.mp4?alt=media&token=8aff88ba-5998-40de-8603-af692c391865`,
+    },
+    technologies: ["Maya", "Photoshop", "Premiere"],
+  },
+  {
+    id: "myfreeqr",
+    number: "04",
+    key: "myFreeQr",
+    media: { kind: "image", src: "/images/projects/myfreeqr.png", width: 2560, height: 1260 },
+    technologies: ["HTML", "CSS", "Materialize", "JavaScript", "React", "Firebase"],
+    site: "https://myfreeqr.com",
+  },
+  {
+    id: "the-nft-generator",
+    number: "05",
+    key: "nftGenerator",
+    media: {
+      kind: "image",
+      src: "/images/projects/the-nft-generator.png",
+      width: 2560,
+      height: 1251,
+    },
+    technologies: ["HTML", "CSS", "Tailwind", "JavaScript", "React", "Next.js", "Firebase"],
+    site: "https://the-nft-generator.com",
+  },
+];

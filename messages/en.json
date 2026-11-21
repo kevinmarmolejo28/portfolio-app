@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "title": "Kevin Marmolejo — Multimedia Engineer & Full-Stack Developer",
+    "description": "Portfolio of Kevin Marmolejo Solis: web products built end to end with Next.js, React and Firebase, with a background in VR, AR and mobile apps."
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact",
+    "linkedin": "LinkedIn",
+    "home": "Kevin Marmolejo — home",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "hero": {
+    "overline": "Multimedia Engineer · Full-Stack Developer",
+    "firstName": "Kevin",
+    "lastName": "Marmolejo",
+    "lead": "I build web products end to end: the interface, the data behind it and the content that fills it. Recent work ships with Next.js, React and Firebase, with a background in VR, AR and mobile apps.",
+    "emailMe": "Email me",
+    "seeProjects": "See projects",
+    "photoAlt": "Kevin Marmolejo Solis",
+    "scroll": "Scroll ↓",
+    "stats": {
+      "projectsValue": "5",
+      "projectsLabel": "projects",
+      "techValue": "20+",
+      "techLabel": "technologies",
+      "cityValue": "Cali",
+      "cityLabel": "Colombia"
+    }
+  },
+  "marquee": {
+    "label": "Technologies I work with"
+  },
+  "skills": {
+    "title": "Skills",
+    "lead": "Development first, content creation when the project needs it. Most recent work: React, Next.js and Firebase.",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend & data",
+      "gameEngines": "Game engines",
+      "content": "Content creation"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Five pieces, from a 3D product catalog to a QR menu service.",
+    "visit": "Visit {host} →",
+    "videoError": "The demo video is unavailable. Open the project site instead.",
+    "videoErrorNoSite": "The demo video is unavailable.",
+    "openSite": "Open site",
+    "items": {
+      "interactiveCatalog": {
+        "title": "Interactive Catalog",
+        "description": "3D product catalog for Metálicas Mundial: view each product alone or installed, change colors and read its specifications."
+      },
+      "blockRace": {
+        "title": "Block Race",
+        "description": "Block-programming simulator for RoboticaForKids: children drive a robot to the finish line by assembling instructions."
+      },
+      "hotRod": {
+        "title": "Hot Rod 3D Model",
+        "description": "A Hot Rod modeled from scratch in Maya, with custom textures and materials tuned for a realistic look."
+      },
+      "myFreeQr": {
+        "title": "MyFreeQr",
+        "description": "QR codes for restaurant menus, with an optional paid tier to remove ads."
+      },
+      "nftGenerator": {
+        "title": "The NFT Generator",
+        "description": "Artists upload their layers and generate up to 10,000 NFTs with metadata."
+      }
+    }
+  },
+  "contact": {
+    "overline": "Contact",
+    "statement": "Let's build something.",
+    "linkedin": "LinkedIn",
+    "location": "Cali, Colombia · GMT-5"
+  },
+  "footer": {
+    "copyright": "© {year} Kevin Marmolejo",
+    "builtWith": "Built with Next.js"
+  }
+}

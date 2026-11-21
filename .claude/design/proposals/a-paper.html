@@ -1,0 +1,230 @@
+<!doctype html>
+<!--
+  Proposal A — Paper. Built with /web-standards:design-system for portfolio-app.
+  Self-contained: inline CSS/JS, Google Fonts only. The photo is loaded from ../../../public/images.
+  Tokens are the proposal: change ONLY the variables, components read them by role.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal A — Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#FAFAF9; --card:#FFFFFF; --foreground:#1C1917;
+  --muted:#F5F5F4; --muted-foreground:#57534E; --border:#E7E5E4;
+  --primary:#1C1917; --primary-foreground:#FAFAF9;
+  --accent:#B45309; --accent-soft:#FEF3C7;
+  --success:#166534; --success-soft:#DCFCE7;
+  --warning:#92400E; --warning-soft:#FEF3C7;
+  --destructive:#B91C1C; --destructive-soft:#FEE2E2; --ring:#B45309;
+  --mat:#FFFFFF;
+  --switch-on:#16a34a; --switch-off:#d4d4d4;
+  --radius:10px; --radius-md:8px; --radius-sm:6px; --radius-photo:2px;
+  --font-display:'Fraunces',Georgia,serif; --font-sans:'Inter',system-ui,sans-serif;
+  --control:44px; --ease:cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"]{
+  --background:#161412; --card:#1F1C19; --foreground:#F5F1EA;
+  --muted:#26221E; --muted-foreground:#CFC8BF; --border:#2F2A25;
+  --primary:#F5F1EA; --primary-foreground:#161412;
+  --accent:#F2B254; --accent-soft:#3A2A14;
+  --success:#6CC3A6; --success-soft:#153129;
+  --warning:#F6D56A; --warning-soft:#3A3016;
+  --destructive:#F87171; --destructive-soft:#3D1A1A; --ring:#F2B254;
+  --mat:#F5F1EA;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.6 var(--font-sans)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 16px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1,h2,.display{font-family:var(--font-display);font-weight:500;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15} h2{font-size:1.75rem;margin:64px 0 16px}
+h3{font-size:1.25rem;margin:0 0 8px}
+.lead{color:var(--muted-foreground);max-width:65ch}
+.overline{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.swatch{height:56px;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:8px}
+.mono{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--muted-foreground)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{height:var(--control);padding:0 24px;border-radius:var(--radius-md);border:1px solid transparent;font:600 1rem var(--font-sans);cursor:pointer;transition:background .2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.btn-outline{background:transparent;color:var(--foreground);border-color:var(--border)}
+.btn-ghost{background:transparent;color:var(--foreground)}
+.btn:hover{filter:brightness(.92)}
+.btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:.8125rem;font-weight:500;padding:2px 8px;border-radius:var(--radius-sm);border:1px solid var(--border);color:var(--foreground)}
+.b-success{background:var(--success-soft);color:var(--success);border-color:transparent} .b-warning{background:var(--warning-soft);color:var(--warning);border-color:transparent}
+.b-accent{background:var(--accent-soft);color:var(--accent);border-color:transparent} .b-destructive{background:var(--destructive-soft);color:var(--destructive);border-color:transparent}
+.skeleton{background:var(--muted);border-radius:var(--radius-sm);height:14px;margin:8px 0}
+.stage{display:flex;gap:24px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.phone{flex:none;width:390px;border:1px solid var(--border);border-radius:28px;background:var(--background);overflow:hidden}
+.desktop{flex:none;width:1180px;border:1px solid var(--border);border-radius:12px;background:var(--background);overflow:hidden}
+.chrome{height:28px;background:var(--muted);border-bottom:1px solid var(--border)}
+.note{border-left:3px solid var(--accent);padding:8px 16px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.875rem} th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted-foreground);font-weight:500}
+
+/* ---- the screen ---- */
+.site{font-size:15px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--background)}
+.wordmark{font-family:var(--font-display);font-weight:600;font-size:1.1rem}
+.nav a{color:var(--foreground);text-decoration:none;font-size:.9rem}
+.nav .links{display:flex;gap:22px}
+.hero{display:grid;gap:28px;padding:40px 20px}
+.desktop .hero{grid-template-columns:1.1fr .9fr;align-items:center;padding:72px 48px;gap:56px}
+.hero h1{font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.05}
+.hero .lead{font-size:1.05rem;margin:16px 0 28px}
+.photo{border-radius:var(--radius-photo);background:var(--mat);padding:10px;border:1px solid var(--border);width:100%;max-width:420px;justify-self:end}
+.photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-photo)}
+.section{padding:40px 20px;border-top:1px solid var(--border)}
+.desktop .section{padding:64px 48px}
+.section h2{margin:0 0 6px}
+.section .lead{margin-bottom:24px}
+.skills{display:grid;gap:16px}
+.desktop .skills{grid-template-columns:repeat(2,1fr);gap:24px}
+.skill h3{font-family:var(--font-sans);font-size:.95rem;font-weight:600;margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.projects{display:grid;gap:16px}
+.desktop .projects{grid-template-columns:repeat(2,1fr);gap:24px}
+.project{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.project .media{aspect-ratio:16/9;background:var(--muted);display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);font-size:.8rem}
+.project .body{padding:18px}
+.project h3{font-family:var(--font-display);font-size:1.3rem;font-weight:500}
+.project p{color:var(--muted-foreground);font-size:.95rem;margin:6px 0 14px}
+.project a{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px;font-size:.95rem}
+.contact{display:grid;gap:12px}
+.desktop .contact{grid-template-columns:repeat(2,1fr);gap:24px}
+.contact a{display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;color:var(--foreground);text-decoration:none}
+.contact a:hover{border-color:var(--accent)}
+.contact small{display:block;color:var(--muted-foreground);font-size:.8rem;margin-bottom:4px}
+.foot{padding:24px 20px;border-top:1px solid var(--border);color:var(--muted-foreground);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><p class="overline">Propuesta A</p><h1>Paper — tinta sobre papel</h1></div>
+    <button class="btn btn-outline" id="theme" aria-pressed="false">Modo oscuro</button>
+  </div>
+  <p class="lead"><strong>La foto y el trabajo son el contenido; la interfaz es el margen de la página.</strong> Fondo papel, tinta casi negra, un display serif con carácter y un cuerpo sans neutro. La foto nueva (fondo gris claro, chaleco negro) encaja sobre el papel sin recorte ni marco llamativo. Se lee como un CV bien impreso: serio, legible, memorable por el tipo, no por el color.</p>
+  <div class="note"><strong>Mejor cuando</strong>: el lector es un reclutador o un cliente que llega desde LinkedIn y decide en 20 segundos · <strong>Trade-off</strong>: pierde el aire "dark developer" del sitio actual; el naranja desaparece como marca (queda sólo como acento ámbar).</div>
+
+  <h2>Paleta</h2>
+  <div class="grid" id="swatches"></div>
+  <table style="margin-top:16px"><thead><tr><th>Par</th><th>Claro</th><th>Oscuro</th><th>WCAG</th></tr></thead><tbody>
+    <tr><td>foreground / background</td><td class="mono">16.74:1</td><td class="mono">16.32:1</td><td>AAA</td></tr>
+    <tr><td>muted-foreground / card</td><td class="mono">7.63:1</td><td class="mono">10.23:1</td><td>AAA</td></tr>
+    <tr><td>primary / primary-foreground (CTA)</td><td class="mono">16.74:1</td><td class="mono">16.32:1</td><td>AAA</td></tr>
+    <tr><td>accent / background (links)</td><td class="mono">4.81:1</td><td class="mono">9.86:1</td><td>AA</td></tr>
+    <tr><td>accent / accent-soft (badge)</td><td class="mono">4.51:1</td><td class="mono">7.41:1</td><td>AA</td></tr>
+    <tr><td>success · warning · destructive sobre su soft</td><td class="mono">6.49 · 6.37 · 5.30</td><td class="mono">6.65 · 9.07 · 5.58</td><td>AA+</td></tr>
+  </tbody></table>
+
+  <h2>Tipografía</h2>
+  <div class="card">
+    <p class="display" style="font-size:2.75rem;line-height:1.05;margin:0">Kevin Marmolejo Solis</p>
+    <h1>Multimedia engineer and full-stack developer</h1><h3>Heading 3 — Inter 600</h3>
+    <p>I design and build web products end to end: the interface, the data behind it, and the content that fills it. Most of my recent work ships with Next.js, React and Firebase.</p>
+    <p style="font-size:.875rem;color:var(--muted-foreground)">Body small / helper text — Inter 400, muted-foreground</p>
+    <p class="mono">display Fraunces 500 56–64px · h1 Fraunces 500 32–48px · h2 Fraunces 500 28px · h3 Inter 600 20px · body Inter 400 16px · body-sm 14px · overline 12px/600/+.08em · medida 65ch</p>
+  </div>
+
+  <h2>Componentes</h2>
+  <div class="card" style="display:grid;gap:24px">
+    <div class="row"><a class="btn btn-primary" href="#">Email me</a><a class="btn btn-outline" href="#">See projects</a><button class="btn btn-ghost">Ghost</button></div>
+    <div class="row">
+      <span class="badge">Next.js</span><span class="badge">React</span><span class="badge">Firebase</span>
+      <span class="badge b-accent">◔ Featured</span><span class="badge b-success">✓ Live</span><span class="badge b-warning">! Archived</span><span class="badge b-destructive">✕ Offline</span>
+    </div>
+    <div class="row">
+      <div class="card" style="flex:1"><div class="skeleton" style="width:60%"></div><div class="skeleton" style="width:90%"></div><div class="skeleton" style="width:40%"></div><p class="mono">Loading: skeleton con la forma de la tarjeta</p></div>
+      <div class="card" style="flex:1"><h3>Video unavailable</h3><p class="lead">The demo could not load. Open the project site instead.</p><a class="btn btn-outline" href="#">Open site</a></div>
+    </div>
+  </div>
+
+  <h2>La pantalla: home</h2>
+  <p class="lead">Un lector llega desde LinkedIn o Google y quiere saber en segundos quién es Kevin, qué hace y cómo contactarlo. Acción primaria: <strong>Email me</strong> (en el hero y repetida en Contact). Secundaria: ver proyectos. Nada necesita loading salvo los videos de proyectos; estado de error mostrado arriba.</p>
+  <div class="stage">
+    <div class="phone"><div class="chrome"></div><div class="site">
+      <div class="nav"><span class="wordmark">Kevin Marmolejo</span><a href="#" aria-label="LinkedIn">in</a></div>
+      <div class="hero">
+        <div class="photo"><img src="../../../public/images/kevin-marmolejo.webp" alt="Kevin Marmolejo"></div>
+        <div>
+          <p class="overline">Multimedia Engineer · Full-Stack Developer</p>
+          <h1 style="margin-top:8px">Kevin Marmolejo Solis</h1>
+          <p class="lead">I build web products end to end: the interface, the data behind it and the content that fills it. Recent work ships with Next.js, React and Firebase, with a background in VR, AR and mobile apps.</p>
+          <div class="row"><a class="btn btn-primary" href="#" style="flex:1;justify-content:center">Email me</a><a class="btn btn-outline" href="#" style="flex:1;justify-content:center">See projects</a></div>
+        </div>
+      </div>
+      <div class="section"><h2>Skills</h2><p class="lead">Development first, content creation when the project needs it.</p>
+        <div class="skills">
+          <div class="skill"><h3>Frontend</h3><div class="tags"><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">Tailwind</span><span class="badge">React</span><span class="badge">Next.js</span><span class="badge">Flutter</span></div></div>
+          <div class="skill"><h3>Backend &amp; data</h3><div class="tags"><span class="badge">Node.js</span><span class="badge">Python</span><span class="badge">Firebase</span><span class="badge">MySQL</span><span class="badge">MongoDB</span></div></div>
+          <div class="skill"><h3>Content creation</h3><div class="tags"><span class="badge">Maya</span><span class="badge">Photoshop</span><span class="badge">Illustrator</span><span class="badge">After Effects</span><span class="badge">Premiere</span></div></div>
+        </div>
+      </div>
+      <div class="section"><h2>Projects</h2><p class="lead">Five pieces, from a 3D product catalog to a QR menu service.</p>
+        <div class="projects">
+          <div class="project"><div class="media">video · Interactive Catalog</div><div class="body"><h3>Interactive Catalog</h3><p>3D product catalog for Metálicas Mundial: view each product alone or installed, change colors and read its specifications.</p><div class="tags"><span class="badge">Three.js</span><span class="badge">PHP</span></div></div></div>
+          <div class="project"><div class="media">image · MyFreeQr</div><div class="body"><h3>MyFreeQr</h3><p>QR codes for restaurant menus, with an optional paid tier to remove ads.</p><div class="tags" style="margin-bottom:12px"><span class="badge">React</span><span class="badge">Firebase</span></div><a href="#">Visit myfreeqr.com →</a></div></div>
+        </div>
+      </div>
+      <div class="section"><h2>Contact</h2><p class="lead">Email is the fastest way to reach me.</p>
+        <div class="contact"><a href="#"><small>Email</small>kevin.marmolejo.dev@gmail.com</a><a href="#"><small>LinkedIn</small>kevin-marmolejo-solis</a></div>
+      </div>
+      <div class="foot"><span>© 2026 Kevin Marmolejo</span><span>Cali, Colombia</span></div>
+    </div></div>
+
+    <div class="desktop"><div class="chrome"></div><div class="site">
+      <div class="nav"><span class="wordmark">Kevin Marmolejo</span><div class="links"><a href="#">About</a><a href="#">Skills</a><a href="#">Projects</a><a href="#">Contact</a></div><a class="btn btn-outline" href="#" style="height:36px;padding:0 14px;font-size:.85rem">LinkedIn</a></div>
+      <div class="hero">
+        <div>
+          <p class="overline">Multimedia Engineer · Full-Stack Developer</p>
+          <h1 style="margin-top:10px">Kevin Marmolejo Solis</h1>
+          <p class="lead">I build web products end to end: the interface, the data behind it and the content that fills it. Recent work ships with Next.js, React and Firebase, with a background in VR, AR and mobile apps.</p>
+          <div class="row"><a class="btn btn-primary" href="#">Email me</a><a class="btn btn-outline" href="#">See projects</a></div>
+        </div>
+        <div class="photo"><img src="../../../public/images/kevin-marmolejo.webp" alt="Kevin Marmolejo"></div>
+      </div>
+      <div class="section"><h2>Skills</h2><p class="lead">Development first, content creation when the project needs it.</p>
+        <div class="skills">
+          <div class="skill"><h3>Frontend</h3><div class="tags"><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">Tailwind</span><span class="badge">Bootstrap</span><span class="badge">React</span><span class="badge">Next.js</span><span class="badge">Flutter</span><span class="badge">Android Studio</span></div></div>
+          <div class="skill"><h3>Backend &amp; data</h3><div class="tags"><span class="badge">Node.js</span><span class="badge">Next.js</span><span class="badge">Python</span><span class="badge">Firebase</span><span class="badge">MySQL</span><span class="badge">MongoDB</span></div></div>
+          <div class="skill"><h3>Game engines &amp; other</h3><div class="tags"><span class="badge">Unity</span><span class="badge">Unreal</span><span class="badge">C#</span><span class="badge">C++</span><span class="badge">GitHub</span></div></div>
+          <div class="skill"><h3>Content creation</h3><div class="tags"><span class="badge">Maya</span><span class="badge">Photoshop</span><span class="badge">Illustrator</span><span class="badge">After Effects</span><span class="badge">Premiere</span><span class="badge">Audition</span></div></div>
+        </div>
+      </div>
+      <div class="section"><h2>Projects</h2><p class="lead">Five pieces, from a 3D product catalog to a QR menu service.</p>
+        <div class="projects">
+          <div class="project"><div class="media">video · Interactive Catalog</div><div class="body"><h3>Interactive Catalog</h3><p>3D product catalog for Metálicas Mundial: view each product alone or installed, change colors and read its specifications.</p><div class="tags"><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">Three.js</span><span class="badge">PHP</span></div></div></div>
+          <div class="project"><div class="media">video · Block Race</div><div class="body"><h3>Block Race</h3><p>Block-programming simulator for RoboticaForKids: children drive a robot to the finish line by assembling instructions.</p><div class="tags"><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">Three.js</span></div></div></div>
+          <div class="project"><div class="media">image · MyFreeQr</div><div class="body"><h3>MyFreeQr</h3><p>QR codes for restaurant menus, with an optional paid tier to remove ads.</p><div class="tags" style="margin-bottom:12px"><span class="badge">React</span><span class="badge">Materialize</span><span class="badge">Firebase</span></div><a href="#">Visit myfreeqr.com →</a></div></div>
+          <div class="project"><div class="media">image · The NFT Generator</div><div class="body"><h3>The NFT Generator</h3><p>Artists upload their layers and generate up to 10,000 NFTs with metadata.</p><div class="tags" style="margin-bottom:12px"><span class="badge">Next.js</span><span class="badge">Tailwind</span><span class="badge">Firebase</span></div><a href="#">Visit the-nft-generator.com →</a></div></div>
+        </div>
+      </div>
+      <div class="section"><h2>Contact</h2><p class="lead">Email is the fastest way to reach me.</p>
+        <div class="contact"><a href="#"><small>Email</small>kevin.marmolejo.dev@gmail.com</a><a href="#"><small>LinkedIn</small>linkedin.com/in/kevin-marmolejo-solis</a></div>
+      </div>
+      <div class="foot"><span>© 2026 Kevin Marmolejo</span><span>Cali, Colombia</span></div>
+    </div></div>
+  </div>
+
+  <h2>Forma y movimiento</h2>
+  <p class="mono">radius 10/8/6px · photo 2px sobre mat blanco · control 44px · bordes 1px, sin sombras (las tarjetas de proyecto sólo borde) · motion 200ms / 320ms cubic-bezier(.16,1,.3,1), sólo color y opacidad · prefers-reduced-motion respetado</p>
+</div>
+<script>
+const roles=["background","card","foreground","muted","muted-foreground","border","primary","primary-foreground","accent","accent-soft","success","warning","destructive","ring"];
+const box=document.getElementById("swatches");
+function paint(){box.innerHTML="";const cs=getComputedStyle(document.documentElement);
+  roles.forEach(r=>{const v=cs.getPropertyValue("--"+r).trim();box.insertAdjacentHTML("beforeend",
+  `<div><div class="swatch" style="background:var(--${r})"></div><div style="font-size:.875rem;font-weight:500">${r}</div><div class="mono">${v}</div></div>`)});}
+const t=document.getElementById("theme");
+t.onclick=()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"light":"dark";t.setAttribute("aria-pressed",String(!d));t.textContent=d?"Modo oscuro":"Modo claro";paint();};
+paint();
+</script>
+</body>
+</html>

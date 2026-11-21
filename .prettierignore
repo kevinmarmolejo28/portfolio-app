@@ -1,0 +1,5 @@
+.next
+node_modules
+pnpm-lock.yaml
+STYLE_GUIDE.html
+.claude/design

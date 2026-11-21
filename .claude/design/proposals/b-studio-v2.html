@@ -1,0 +1,253 @@
+<!doctype html>
+<!--
+  Proposal B v2 — Studio, recomposed around the cutout photo, with subtle motion.
+  Built with /web-standards:design-system for portfolio-app. Palette and tokens are B's.
+  Self-contained: inline CSS/JS, Google Fonts only. Motion here is CSS + IntersectionObserver so the
+  mockup needs no library; the app implements the same timeline with GSAP + ScrollTrigger.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal B v2 — Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#F6F7F8; --card:#FFFFFF; --foreground:#141517;
+  --muted:#ECEEF0; --muted-foreground:#525860; --border:#DDE0E4;
+  --primary:#141517; --primary-foreground:#F6F7F8;
+  --accent:#8F4B00; --accent-soft:#FFE9CF;
+  --success:#166534; --success-soft:#DCFCE7;
+  --warning:#92400E; --warning-soft:#FEF3C7;
+  --destructive:#B91C1C; --destructive-soft:#FEE2E2; --ring:#8F4B00;
+  --switch-on:#16a34a; --switch-off:#d4d4d4;
+  --radius:6px; --radius-md:6px; --radius-sm:4px; --radius-photo:2px;
+  --font-display:'Space Grotesk',system-ui,sans-serif; --font-sans:'Inter',system-ui,sans-serif;
+  --control:44px; --ease:cubic-bezier(.16,1,.3,1); --fast:180ms; --slow:600ms;
+}
+[data-theme="dark"]{
+  --background:#141517; --card:#1C1E21; --foreground:#F3F4F6;
+  --muted:#24272B; --muted-foreground:#B4B9C2; --border:#2E3237;
+  --primary:#F3F4F6; --primary-foreground:#141517;
+  --accent:#FC900D; --accent-soft:#3A2708;
+  --success:#4ADE80; --success-soft:#122B1C;
+  --warning:#FCD34D; --warning-soft:#342B0C;
+  --destructive:#F87171; --destructive-soft:#3D1A1A; --ring:#FC900D;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.6 var(--font-sans)}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 16px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1,h2,.display{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1} h2{font-size:1.75rem;margin:64px 0 16px}
+h3{font-size:1.25rem;margin:0 0 8px}
+.lead{color:var(--muted-foreground);max-width:65ch}
+.overline{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.swatch{height:56px;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:8px}
+.mono{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--muted-foreground)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{height:var(--control);padding:0 22px;border-radius:var(--radius-md);border:1px solid transparent;font:600 .95rem var(--font-sans);cursor:pointer;transition:background var(--fast),color var(--fast),border-color var(--fast);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.btn-outline{background:transparent;color:var(--foreground);border-color:var(--border)}
+.btn-outline:hover{border-color:var(--foreground)}
+.btn-primary:hover{filter:brightness(.9)}
+.btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:.78rem;font-weight:500;padding:3px 8px;border-radius:var(--radius-sm);background:var(--muted);color:var(--foreground);font-family:ui-monospace,monospace}
+.b-accent{background:var(--accent-soft);color:var(--accent)}
+.note{border-left:3px solid var(--accent);padding:8px 16px;background:var(--card)}
+.stage{display:flex;gap:24px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.phone{flex:none;width:390px;border:1px solid var(--border);border-radius:28px;background:var(--background);overflow:hidden}
+.desktop{flex:none;width:1180px;border:1px solid var(--border);border-radius:12px;background:var(--background);overflow:hidden}
+.chrome{height:28px;background:var(--muted);border-bottom:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.875rem} th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted-foreground);font-weight:500}
+
+/* ---- motion (mockup: CSS; app: GSAP) ---- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.reveal.in{opacity:1;transform:none}
+.reveal-photo{opacity:0;transform:translateY(28px);transition:opacity 900ms var(--ease),transform 900ms var(--ease);transition-delay:200ms}
+.reveal-photo.in{opacity:1;transform:none}
+.ring{transition:transform 1200ms var(--ease),opacity 900ms var(--ease);transform:scale(.92);opacity:0}
+.ring.in{transform:none;opacity:1}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:40px;animation:marquee 40s linear infinite;font-family:ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.marquee:hover .track{animation-play-state:paused}
+.marquee .track span::after{content:"·";color:var(--accent);margin-left:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal,.reveal-photo,.ring{opacity:1;transform:none}}
+
+/* ---- the screen ---- */
+.site{font-size:15px;position:relative}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--background);z-index:5}
+.wordmark{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+.nav a{color:var(--foreground);text-decoration:none;font-size:.9rem}
+.nav .links{display:flex;gap:22px}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:38%;background:var(--accent)}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.desktop .hero{min-height:720px;padding:56px 48px 0}
+.phone .hero{padding:28px 20px 0;text-align:center}
+.hero .name{font-family:var(--font-display);font-weight:700;letter-spacing:-.045em;line-height:.92;margin:10px 0 0;position:relative;z-index:1}
+.desktop .hero .name{font-size:8.2rem}
+.phone .hero .name{font-size:3.4rem;letter-spacing:-.03em}
+.hero .copy{position:relative;z-index:3}
+.desktop .hero .copy{max-width:520px;margin-top:28px;padding-bottom:56px}
+.phone .hero .copy{margin-top:18px;padding-bottom:28px;text-align:left}
+.hero .lead{font-size:1.02rem;margin:0 0 22px}
+.stats{display:flex;gap:28px;margin-top:22px;border-top:1px solid var(--border);padding-top:16px}
+.stat b{display:block;font-family:var(--font-display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted-foreground)}
+.figure{position:absolute;z-index:2;line-height:0}
+.desktop .figure{right:64px;bottom:0;width:400px}
+.phone .figure{position:relative;width:250px;margin:14px auto -1px}
+.figure img{width:100%;height:auto;display:block}
+.disc{position:absolute;border-radius:50%;background:var(--muted);z-index:0}
+.desktop .disc{width:560px;height:560px;right:-16px;bottom:-110px}
+.phone .disc{width:300px;height:300px;left:50%;bottom:-60px;transform:translateX(-50%)}
+.phone .figwrap{position:relative;overflow:hidden}
+.arc{position:absolute;border-radius:50%;border:2px solid var(--accent);z-index:0}
+.desktop .arc{width:620px;height:620px;right:-46px;bottom:-140px;border-color:transparent;border-top-color:var(--accent);border-right-color:var(--accent);transform:rotate(-20deg)}
+.phone .arc{width:330px;height:330px;left:50%;bottom:-75px;transform:translateX(-50%) rotate(-30deg);border-color:transparent;border-top-color:var(--accent)}
+.scroll-hint{position:absolute;left:48px;bottom:18px;z-index:3;font-size:.75rem;color:var(--muted-foreground);letter-spacing:.08em;text-transform:uppercase}
+
+.section{padding:36px 20px;border-top:1px solid var(--border)}
+.desktop .section{padding:64px 48px}
+.section h2{margin:0 0 6px}
+.section .lead{margin-bottom:22px}
+.split{display:grid;gap:24px}
+.desktop .split{grid-template-columns:1fr 2fr;gap:64px}
+.desktop .split .sticky{position:sticky;top:80px;align-self:start}
+.cat{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--border)}
+.desktop .cat{grid-template-columns:170px 1fr;gap:24px;align-items:start}
+.cat:last-child{border-bottom:1px solid var(--border)}
+.cat .overline{padding-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.project{display:grid;gap:16px;padding:28px 0;border-top:1px solid var(--border)}
+.desktop .project{grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:40px 0}
+.desktop .project.alt .media{order:2}
+.project .media{aspect-ratio:16/10;background:var(--muted);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);font-size:.8rem}
+.project .num{font-family:var(--font-display);font-weight:700;font-size:.9rem;color:var(--accent);letter-spacing:.06em}
+.project h3{font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin:6px 0 8px}
+.project p{color:var(--muted-foreground);font-size:.95rem;margin:0 0 14px;max-width:48ch}
+.project a{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px;font-size:.95rem;display:inline-block;margin-top:14px}
+.contact .big{font-family:var(--font-display);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0 0 20px}
+.desktop .contact .big{font-size:4.6rem}
+.phone .contact .big{font-size:2.6rem}
+.contact .mail{font-family:var(--font-display);font-size:1.3rem;color:var(--accent);text-decoration:underline;text-underline-offset:6px;display:inline-block;margin-bottom:18px;word-break:break-all}
+.desktop .contact .mail{font-size:2rem}
+.foot{padding:22px 20px;border-top:1px solid var(--border);color:var(--muted-foreground);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.desktop .foot{padding:22px 48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><p class="overline">Propuesta B · v2</p><h1>Studio — la foto como parte de la composición</h1></div>
+    <button class="btn btn-outline" id="theme" aria-pressed="true">Modo claro</button>
+  </div>
+  <p class="lead"><strong>Misma identidad que la B (grafito + naranja como acento, Space Grotesk + Inter), pero la página se construye alrededor de la figura.</strong> El nombre se compone enorme a lo ancho del hero y la silueta recortada se superpone a la segunda línea, apoyada sobre el borde inferior de la sección como si estuviera de pie sobre él. Detrás, un disco en <span class="mono">muted</span> separa el chaleco negro del fondo y un arco naranja marca el acento. Las secciones siguientes van en hilera, con reglas finas y numeración, sin tarjetas apiladas.</p>
+  <div class="note"><strong>Movimiento (sutil, GSAP + ScrollTrigger en la app)</strong>: el hero entra en secuencia al cargar (overline → nombre → silueta sube 28px → arco se dibuja → texto y botones); una franja de tecnologías se desplaza despacio y se detiene al pasar el mouse; cada sección aparece con un desplazamiento de 18px y escalonado de 70ms; la silueta tiene un parallax de 6% al hacer scroll; una línea naranja de 2px bajo la nav marca el progreso de lectura. Nada se escala ni rebota; botones sólo cambian de color. <code>prefers-reduced-motion</code> desactiva todo. · <strong>Trade-off</strong>: el nombre a 8rem obliga a que "Marmolejo" quepa en una línea en desktop (sí cabe hasta 1100px; por debajo baja a 6rem).</div>
+  <p class="lead" style="margin-top:16px">Recarga la página para ver la entrada del hero. Desplázate para ver los reveals. Esta maqueta usa CSS + IntersectionObserver para no cargar librerías; la app usa GSAP con la misma curva y tiempos.</p>
+
+  <h2>La pantalla: home</h2>
+  <div class="stage">
+    <div class="phone"><div class="chrome"></div><div class="site">
+      <div class="nav"><span class="wordmark">KEVIN MARMOLEJO</span><a href="#" aria-label="LinkedIn">in</a><span class="progress" style="width:22%"></span></div>
+      <div class="hero">
+        <p class="overline reveal hero-in" style="--i:0">Multimedia Engineer · Full-Stack Developer</p>
+        <p class="name reveal hero-in" style="--i:1">Kevin<br>Marmolejo</p>
+        <div class="figwrap">
+          <span class="disc"></span><span class="arc ring hero-in"></span>
+          <div class="figure reveal-photo hero-in"><img src="../../../public/images/kevin-marmolejo-cutout.webp" alt="Kevin Marmolejo"></div>
+        </div>
+        <div class="copy">
+          <p class="lead reveal hero-in" style="--i:3">I build web products end to end: the interface, the data behind it and the content that fills it. Recent work ships with Next.js, React and Firebase, with a background in VR, AR and mobile apps.</p>
+          <div class="row reveal hero-in" style="--i:4"><a class="btn btn-primary" href="#" style="flex:1;justify-content:center">Email me</a><a class="btn btn-outline" href="#" style="flex:1;justify-content:center">See projects</a></div>
+          <div class="stats reveal hero-in" style="--i:5"><div class="stat"><b>5</b><span>projects</span></div><div class="stat"><b>20+</b><span>technologies</span></div><div class="stat"><b>Cali</b><span>Colombia</span></div></div>
+        </div>
+      </div>
+      <div class="marquee"><div class="track"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Firebase</span><span>Node.js</span><span>Three.js</span><span>Unity</span><span>Maya</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Firebase</span><span>Node.js</span><span>Three.js</span><span>Unity</span><span>Maya</span></div></div>
+      <div class="section"><div class="split">
+        <div class="reveal"><h2>Skills</h2><p class="lead">Development first, content creation when the project needs it.</p></div>
+        <div>
+          <div class="cat reveal" style="--i:0"><span class="overline">Frontend</span><div class="tags"><span class="badge">html</span><span class="badge">css</span><span class="badge">tailwind</span><span class="badge">react</span><span class="badge">next.js</span><span class="badge">flutter</span></div></div>
+          <div class="cat reveal" style="--i:1"><span class="overline">Backend &amp; data</span><div class="tags"><span class="badge">node.js</span><span class="badge">python</span><span class="badge">firebase</span><span class="badge">mysql</span><span class="badge">mongodb</span></div></div>
+          <div class="cat reveal" style="--i:2"><span class="overline">Content</span><div class="tags"><span class="badge">maya</span><span class="badge">photoshop</span><span class="badge">after effects</span><span class="badge">premiere</span></div></div>
+        </div>
+      </div></div>
+      <div class="section"><div class="reveal"><h2>Projects</h2><p class="lead">From a 3D product catalog to a QR menu service.</p></div>
+        <div class="project reveal"><div class="media">video · Interactive Catalog</div><div><span class="num">01</span><h3>Interactive Catalog</h3><p>3D product catalog for Metálicas Mundial: view each product alone or installed, change colors and read its specifications.</p><div class="tags"><span class="badge">three.js</span><span class="badge">php</span></div></div></div>
+        <div class="project reveal"><div class="media">image · MyFreeQr</div><div><span class="num">04</span><h3>MyFreeQr</h3><p>QR codes for restaurant menus, with an optional paid tier to remove ads.</p><div class="tags"><span class="badge">react</span><span class="badge">firebase</span></div><a href="#">Visit myfreeqr.com →</a></div></div>
+      </div>
+      <div class="section contact reveal"><p class="overline">Contact</p><p class="big">Let's build something.</p><a class="mail" href="#">kevin.marmolejo.dev@gmail.com</a><div class="row"><a class="btn btn-outline" href="#">LinkedIn</a></div></div>
+      <div class="foot"><span>© 2026 Kevin Marmolejo</span><span>Cali, Colombia</span></div>
+    </div></div>
+
+    <div class="desktop"><div class="chrome"></div><div class="site">
+      <div class="nav"><span class="wordmark">KEVIN MARMOLEJO</span><div class="links"><a href="#">About</a><a href="#">Skills</a><a href="#">Projects</a><a href="#">Contact</a></div><a class="btn btn-outline" href="#" style="height:36px;padding:0 14px;font-size:.85rem">LinkedIn</a><span class="progress"></span></div>
+      <div class="hero">
+        <span class="disc"></span><span class="arc ring hero-in"></span>
+        <p class="overline reveal hero-in" style="--i:0">Multimedia Engineer · Full-Stack Developer</p>
+        <p class="name reveal hero-in" style="--i:1">Kevin<br>Marmolejo</p>
+        <div class="figure reveal-photo hero-in"><img src="../../../public/images/kevin-marmolejo-cutout.webp" alt="Kevin Marmolejo"></div>
+        <div class="copy">
+          <p class="lead reveal hero-in" style="--i:3">I build web products end to end: the interface, the data behind it and the content that fills it. Recent work ships with Next.js, React and Firebase, with a background in VR, AR and mobile apps.</p>
+          <div class="row reveal hero-in" style="--i:4"><a class="btn btn-primary" href="#">Email me</a><a class="btn btn-outline" href="#">See projects</a></div>
+          <div class="stats reveal hero-in" style="--i:5"><div class="stat"><b>5</b><span>projects</span></div><div class="stat"><b>20+</b><span>technologies</span></div><div class="stat"><b>Cali</b><span>Colombia</span></div></div>
+        </div>
+        <span class="scroll-hint reveal hero-in" style="--i:6">Scroll ↓</span>
+      </div>
+      <div class="marquee"><div class="track"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Firebase</span><span>Node.js</span><span>Python</span><span>Three.js</span><span>Unity</span><span>Unreal</span><span>Maya</span><span>After Effects</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Firebase</span><span>Node.js</span><span>Python</span><span>Three.js</span><span>Unity</span><span>Unreal</span><span>Maya</span><span>After Effects</span></div></div>
+      <div class="section"><div class="split">
+        <div class="sticky reveal"><h2>Skills</h2><p class="lead">Development first, content creation when the project needs it. Most recent work: React, Next.js and Firebase.</p></div>
+        <div>
+          <div class="cat reveal" style="--i:0"><span class="overline">Frontend</span><div class="tags"><span class="badge">html</span><span class="badge">css</span><span class="badge">tailwind</span><span class="badge">bootstrap</span><span class="badge">react</span><span class="badge">next.js</span><span class="badge">flutter</span><span class="badge">android studio</span></div></div>
+          <div class="cat reveal" style="--i:1"><span class="overline">Backend &amp; data</span><div class="tags"><span class="badge">node.js</span><span class="badge">next.js</span><span class="badge">python</span><span class="badge">firebase</span><span class="badge">mysql</span><span class="badge">mongodb</span></div></div>
+          <div class="cat reveal" style="--i:2"><span class="overline">Game engines</span><div class="tags"><span class="badge">unity</span><span class="badge">unreal</span><span class="badge">c#</span><span class="badge">c++</span></div></div>
+          <div class="cat reveal" style="--i:3"><span class="overline">Content creation</span><div class="tags"><span class="badge">maya</span><span class="badge">photoshop</span><span class="badge">illustrator</span><span class="badge">after effects</span><span class="badge">premiere</span><span class="badge">audition</span></div></div>
+        </div>
+      </div></div>
+      <div class="section"><div class="reveal"><h2>Projects</h2><p class="lead">Five pieces, from a 3D product catalog to a QR menu service.</p></div>
+        <div class="project reveal"><div class="media">video · Interactive Catalog</div><div><span class="num">01</span><h3>Interactive Catalog</h3><p>3D product catalog for Metálicas Mundial: view each product alone or installed, change colors and read its specifications.</p><div class="tags"><span class="badge">html</span><span class="badge">css</span><span class="badge">three.js</span><span class="badge">php</span></div></div></div>
+        <div class="project alt reveal"><div class="media">video · Block Race</div><div><span class="num">02</span><h3>Block Race</h3><p>Block-programming simulator for RoboticaForKids: children drive a robot to the finish line by assembling instructions.</p><div class="tags"><span class="badge">html</span><span class="badge">css</span><span class="badge">three.js</span></div></div></div>
+        <div class="project reveal"><div class="media">video · Hot Rod 3D model</div><div><span class="num">03</span><h3>Hot Rod 3D Model</h3><p>A Hot Rod modeled from scratch in Maya, with custom textures and materials tuned for a realistic look.</p><div class="tags"><span class="badge">maya</span><span class="badge">photoshop</span><span class="badge">premiere</span></div></div></div>
+        <div class="project alt reveal"><div class="media">image · MyFreeQr</div><div><span class="num">04</span><h3>MyFreeQr</h3><p>QR codes for restaurant menus, with an optional paid tier to remove ads.</p><div class="tags"><span class="badge">react</span><span class="badge">materialize</span><span class="badge">firebase</span></div><a href="#">Visit myfreeqr.com →</a></div></div>
+        <div class="project reveal"><div class="media">image · The NFT Generator</div><div><span class="num">05</span><h3>The NFT Generator</h3><p>Artists upload their layers and generate up to 10,000 NFTs with metadata.</p><div class="tags"><span class="badge">next.js</span><span class="badge">tailwind</span><span class="badge">firebase</span></div><a href="#">Visit the-nft-generator.com →</a></div></div>
+      </div>
+      <div class="section contact reveal"><p class="overline">Contact</p><p class="big">Let's build something.</p><a class="mail" href="#">kevin.marmolejo.dev@gmail.com</a><div class="row"><a class="btn btn-outline" href="#">LinkedIn</a><span class="mono">Cali, Colombia · GMT-5</span></div></div>
+      <div class="foot"><span>© 2026 Kevin Marmolejo</span><span>Built with Next.js</span></div>
+    </div></div>
+  </div>
+
+  <h2>Qué cambia respecto a la B</h2>
+  <table><thead><tr><th>Elemento</th><th>B</th><th>B v2</th></tr></thead><tbody>
+    <tr><td>Hero</td><td>Foto en marco claro a la izquierda, texto a la derecha</td><td>Nombre a 8rem a lo ancho; silueta recortada superpuesta, apoyada en el borde inferior; disco <span class="mono">muted</span> + arco <span class="mono">accent</span></td></tr>
+    <tr><td>Skills</td><td>Tres tarjetas</td><td>Intro fija a la izquierda, categorías en filas con reglas finas</td></tr>
+    <tr><td>Projects</td><td>Tarjetas de dos columnas</td><td>Lista numerada 01–05, media alternando lado, sin tarjetas</td></tr>
+    <tr><td>Contact</td><td>Dos tarjetas</td><td>Frase grande + correo como enlace grande + LinkedIn secundario</td></tr>
+    <tr><td>Movimiento</td><td>Ninguno</td><td>Entrada del hero, marquee, reveals por sección, parallax leve, barra de progreso</td></tr>
+  </tbody></table>
+
+  <h2>Paleta (sin cambios respecto a B)</h2>
+  <div class="grid" id="swatches"></div>
+  <h2>Forma y movimiento</h2>
+  <p class="mono">radius 6/6/4px · control 44px · bordes 1px, sin sombras · reveals 600ms cubic-bezier(.16,1,.3,1), escalonado 70ms, desplazamiento 18px · hero: silueta 900ms, arco 1200ms · marquee 40s lineal · hover sólo color (180ms) · prefers-reduced-motion: todo visible, sin animación</p>
+</div>
+<script>
+const roles=["background","card","foreground","muted","muted-foreground","border","primary","primary-foreground","accent","accent-soft","success","warning","destructive","ring"];
+const box=document.getElementById("swatches");
+function paint(){box.innerHTML="";const cs=getComputedStyle(document.documentElement);
+  roles.forEach(r=>{const v=cs.getPropertyValue("--"+r).trim();box.insertAdjacentHTML("beforeend",
+  `<div><div class="swatch" style="background:var(--${r})"></div><div style="font-size:.875rem;font-weight:500">${r}</div><div class="mono">${v}</div></div>`)});}
+const t=document.getElementById("theme");
+t.onclick=()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"light":"dark";t.setAttribute("aria-pressed",String(!d));t.textContent=d?"Modo oscuro":"Modo claro";paint();};
+paint();
+// Hero entrance on load, section reveals on scroll.
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".hero-in").forEach(e=>e.classList.add("in"))));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll(".reveal:not(.hero-in)").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
