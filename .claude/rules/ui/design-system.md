@@ -27,7 +27,7 @@ the content; graphite is the stage, orange only points.**
 - **Never hardcode a colour.** Tokens by role: `background`, `foreground`, `card`, `muted`,
   `muted-foreground`, `border`, `input`, `primary`, `primary-foreground`, `accent`, `accent-soft`,
   `success`, `warning`, `destructive` (each with `-soft`), `ring`. The only literal hex lives in
-  `src/app/opengraph-image.tsx` and the `themeColor` entries of `layout.tsx`.
+  `src/app/opengraph-image.tsx`, the generated icons (`icon.tsx`, `apple-icon.tsx`, `_components/brand-mark.tsx`) and the `themeColor` entries of `layout.tsx`.
 - **Colour tokens live OUTSIDE `@layer` in `src/app/globals.css`**, as HSL channels, in `:root` (light) and `.dark`.
 - **`accent` (orange, #FC900D dark / #8F4B00 light) is NOT the primary CTA.** The CTA is `primary`
   (light on dark, dark on light). Orange only points: overlines, links, focus, the arc, the progress line.
