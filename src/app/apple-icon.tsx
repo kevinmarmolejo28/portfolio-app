@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { loadBrandFont } from "@/lib/brand-font";
+import { loadBrandFonts } from "@/lib/brand-font";
 
 import { BrandMark } from "./_components/brand-mark";
 
@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 // iOS squares the icon itself, so the disc sits on a graphite tile instead of transparency.
 export default async function AppleIcon() {
-  const font = await loadBrandFont();
+  const fonts = await loadBrandFonts();
   return new ImageResponse(
     (
       <div
@@ -22,12 +22,12 @@ export default async function AppleIcon() {
           background: "#141517",
         }}
       >
-        <BrandMark size={150} fontLoaded={font !== null} />
+        <BrandMark size={150} fontLoaded={fonts.length === 2} />
       </div>
     ),
     {
       ...size,
-      fonts: font ? [{ name: "Space Grotesk", data: font, weight: 700, style: "normal" }] : undefined,
+      fonts: fonts.length === 2 ? fonts : undefined,
     },
   );
 }

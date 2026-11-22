@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { loadBrandFont } from "@/lib/brand-font";
+import { loadBrandFonts } from "@/lib/brand-font";
 
 import { BrandMark } from "./_components/brand-mark";
 
@@ -15,10 +15,10 @@ export function generateImageMetadata() {
 // Next 16 hands `id` over as a promise.
 export default async function Icon({ id }: { id: Promise<string> }) {
   const size = Number(await id);
-  const font = await loadBrandFont();
-  return new ImageResponse(<BrandMark size={size} fontLoaded={font !== null} />, {
+  const fonts = await loadBrandFonts();
+  return new ImageResponse(<BrandMark size={size} fontLoaded={fonts.length === 2} />, {
     width: size,
     height: size,
-    fonts: font ? [{ name: "Space Grotesk", data: font, weight: 700, style: "normal" }] : undefined,
+    fonts: fonts.length === 2 ? fonts : undefined,
   });
 }

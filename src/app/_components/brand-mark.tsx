@@ -1,5 +1,5 @@
-// Monogram for the generated icons: graphite "KM" on an accent disc. Rendered by next/og outside the
-// app's CSS, so the B palette is written as literal hex here on purpose.
+// Monogram for the generated icons: a bold K and a light M, as in the wordmark, on an accent disc.
+// Rendered by next/og outside the app's CSS, so the B palette is written as literal hex on purpose.
 export function BrandMark({ size, fontLoaded }: { size: number; fontLoaded: boolean }) {
   return (
     <div
@@ -13,14 +13,13 @@ export function BrandMark({ size, fontLoaded }: { size: number; fontLoaded: bool
         background: "#FC900D",
         color: "#141517",
         fontFamily: fontLoaded ? "Space Grotesk" : "sans-serif",
-        fontWeight: 700,
-        fontSize: size * 0.5,
-        letterSpacing: size * -0.04,
+        fontSize: size * 0.54,
         lineHeight: 1,
-        paddingBottom: size * 0.02,
+        paddingBottom: size * 0.03,
       }}
     >
-      KM
+      <span style={{ fontWeight: 700 }}>K</span>
+      <span style={{ fontWeight: 300, marginLeft: size * -0.03 }}>M</span>
     </div>
   );
 }
