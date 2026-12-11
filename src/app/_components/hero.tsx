@@ -10,7 +10,12 @@ import { site } from "@/lib/site";
 
 import { SectionLink } from "./section-link";
 
-export function Hero() {
+type HeroProps = {
+  // Computed on the server so the static HTML and hydration agree.
+  yearsOfExperience: number;
+};
+
+export function Hero({ yearsOfExperience }: HeroProps) {
   const t = useTranslations("hero");
   const root = useRef<HTMLDivElement>(null);
 
@@ -111,10 +116,10 @@ export function Hero() {
             </Button>
           </div>
           <dl className="mt-6 flex gap-7 border-t border-border pt-4">
-            {(["tech", "city"] as const).map((stat) => (
+            {(["years", "tech", "city"] as const).map((stat) => (
               <div key={stat}>
                 <dd className="font-display text-[1.4rem] font-semibold leading-tight tabular">
-                  {t(`stats.${stat}Value`)}
+                  {t(`stats.${stat}Value`, { years: yearsOfExperience })}
                 </dd>
                 <dt className="text-caption text-muted-foreground">{t(`stats.${stat}Label`)}</dt>
               </div>
