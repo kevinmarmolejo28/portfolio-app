@@ -10,8 +10,34 @@ export const PROJECTS: Project[] = [
     site: "https://www.qrcode-koala.com",
   },
   {
-    id: "interactive-catalog",
+    id: "turboheadshots",
     number: "02",
+    key: "turboHeadshots",
+    media: {
+      kind: "image",
+      src: "/images/projects/turboheadshots.webp",
+      width: 1600,
+      height: 1000,
+    },
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Stripe"],
+    site: "https://www.turboheadshots.com",
+  },
+  {
+    id: "passport-photo",
+    number: "03",
+    key: "passportPhoto",
+    media: {
+      kind: "image",
+      src: "/images/projects/passport-photo.webp",
+      width: 1600,
+      height: 1000,
+    },
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Stripe"],
+    site: "https://www.passport-photo.us",
+  },
+  {
+    id: "interactive-catalog",
+    number: "04",
     key: "interactiveCatalog",
     media: {
       kind: "video",
@@ -22,7 +48,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "block-race",
-    number: "03",
+    number: "05",
     key: "blockRace",
     media: {
       kind: "video",
@@ -33,7 +59,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "hot-rod",
-    number: "04",
+    number: "06",
     key: "hotRod",
     media: {
       kind: "video",
@@ -44,7 +70,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "myfreeqr",
-    number: "05",
+    number: "07",
     key: "myFreeQr",
     media: { kind: "image", src: "/images/projects/myfreeqr.webp", width: 1600, height: 1000 },
     technologies: ["HTML", "CSS", "Materialize", "JavaScript", "React", "Firebase"],
@@ -52,7 +78,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "the-nft-generator",
-    number: "06",
+    number: "08",
     key: "nftGenerator",
     media: {
       kind: "image",

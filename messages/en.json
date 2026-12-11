@@ -44,7 +44,7 @@
   },
   "projects": {
     "title": "Projects",
-    "lead": "Six pieces, from a QR code SaaS to a 3D product catalog.",
+    "lead": "Eight pieces, from AI photo products to a 3D product catalog.",
     "visit": "Visit {host} →",
     "videoError": "The demo video is unavailable. Open the project site instead.",
     "videoErrorNoSite": "The demo video is unavailable.",
@@ -53,6 +53,14 @@
       "qrKoala": {
         "title": "QR Koala",
         "description": "QR code generator SaaS: dynamic codes for websites, menus, vCards, Wi-Fi and more, editable after printing, with scan analytics and paid plans."
+      },
+      "turboHeadshots": {
+        "title": "TurboHeadshots",
+        "description": "AI headshot generator: one selfie becomes studio-quality professional headshots in minutes, with a free watermarked preview before a one-time payment."
+      },
+      "passportPhoto": {
+        "title": "Passport-Photo.US",
+        "description": "Online U.S. passport photos: a phone photo is resized, lit and given a white background to State Department rules, then checked by an expert before download."
       },
       "interactiveCatalog": {
         "title": "Interactive Catalog",
