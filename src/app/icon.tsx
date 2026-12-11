@@ -9,7 +9,11 @@ export const contentType = "image/png";
 const SIZES = [32, 192, 512] as const;
 
 export function generateImageMetadata() {
-  return SIZES.map((size) => ({ id: String(size), size: { width: size, height: size }, contentType }));
+  return SIZES.map((size) => ({
+    id: String(size),
+    size: { width: size, height: size },
+    contentType,
+  }));
 }
 
 // Next 16 hands `id` over as a promise.

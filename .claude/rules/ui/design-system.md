@@ -1,10 +1,10 @@
 ---
 paths:
-  - 'src/app/globals.css'
-  - 'tailwind.config.ts'
-  - 'src/app/layout.tsx'
-  - 'src/components/ui/*.tsx'
-  - '**/*.tsx'
+  - "src/app/globals.css"
+  - "tailwind.config.ts"
+  - "src/app/layout.tsx"
+  - "src/components/ui/*.tsx"
+  - "**/*.tsx"
 ---
 
 <!-- Written by /web-standards:design-system on 2026-11-21 from proposal b-studio-v2. Keep under 60 lines:

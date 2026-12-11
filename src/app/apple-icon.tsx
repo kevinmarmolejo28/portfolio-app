@@ -11,20 +11,18 @@ export const contentType = "image/png";
 export default async function AppleIcon() {
   const fonts = await loadBrandFonts();
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#141517",
-        }}
-      >
-        <BrandMark size={150} fontLoaded={fonts.length === 2} />
-      </div>
-    ),
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#141517",
+      }}
+    >
+      <BrandMark size={150} fontLoaded={fonts.length === 2} />
+    </div>,
     {
       ...size,
       fonts: fonts.length === 2 ? fonts : undefined,

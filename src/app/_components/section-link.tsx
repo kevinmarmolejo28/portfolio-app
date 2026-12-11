@@ -13,7 +13,10 @@ export function scrollToSection(id: string) {
   window.scrollTo({ top: Math.max(top, 0), behavior: reduced ? "auto" : "smooth" });
 }
 
-interface SectionLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick"> {
+interface SectionLinkProps extends Omit<
+  AnchorHTMLAttributes<HTMLAnchorElement>,
+  "href" | "onClick"
+> {
   section: string;
   children: ReactNode;
 }
