@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Kevin Marmolejo — Multimedia Engineer & Full-Stack Developer",
-    "description": "Portfolio of Kevin Marmolejo Solis: web products built end to end with Next.js, React and Firebase, with a background in VR, AR and mobile apps."
+    "title": "Kevin Marmolejo — Full-Stack Product Engineer, AI & Payments",
+    "description": "Portfolio of Kevin Marmolejo Solis: five live web products built and run end to end with Next.js, TypeScript, Node.js and Firebase, with AI photo workflows and Stripe billing in production."
   },
   "nav": {
     "about": "About",
@@ -14,21 +14,21 @@
     "toDark": "Switch to dark mode"
   },
   "hero": {
-    "overline": "Multimedia Engineer · Full-Stack Developer",
+    "overline": "Full-Stack Product Engineer · AI & Payments",
     "firstName": "Kevin",
     "lastName": "Marmolejo",
-    "lead": "I build web products end to end: the interface, the data behind it and the content that fills it. Recent work ships with Next.js, React and Firebase, with a background in VR, AR and mobile apps. I hold a degree in Multimedia Engineering from Universidad Autónoma de Occidente.",
+    "lead": "I build and run web products end to end: Next.js and TypeScript on the front, Node.js and Firebase behind it, AI photo workflows and Stripe billing in production. Five of my products are live, with active users in the US and the UK.",
     "emailMe": "Email me",
     "seeProjects": "See projects",
     "photoAlt": "Kevin Marmolejo Solis",
     "scroll": "Scroll ↓",
     "stats": {
       "yearsValue": "{years}+",
-      "yearsLabel": "years of experience",
-      "techValue": "20+",
-      "techLabel": "technologies",
+      "yearsLabel": "years full-stack",
+      "productsValue": "5",
+      "productsLabel": "live web products",
       "cityValue": "Cali",
-      "cityLabel": "Colombia"
+      "cityLabel": "Colombia · GMT-5"
     }
   },
   "marquee": {
@@ -36,17 +36,18 @@
   },
   "skills": {
     "title": "Skills",
-    "lead": "Development first, content creation when the project needs it. Most recent work: React, Next.js and Firebase.",
+    "lead": "Product engineering first: TypeScript across the stack, AI in the workflow and payments in production. 3D and media work comes from my multimedia engineering background.",
     "groups": {
       "frontend": "Frontend",
       "backend": "Backend & data",
-      "gameEngines": "Game engines",
-      "content": "Content creation"
+      "ai": "AI",
+      "platform": "Payments & platform",
+      "media": "3D & media"
     }
   },
   "projects": {
     "title": "Projects",
-    "lead": "Eight pieces, from AI photo products to a 3D product catalog.",
+    "lead": "Five live web products first, two of them running AI photo workflows, followed by 3D and interactive work.",
     "visit": "Visit {host} →",
     "videoError": "The demo video is unavailable. Open the project site instead.",
     "videoErrorNoSite": "The demo video is unavailable.",
@@ -54,15 +55,15 @@
     "items": {
       "qrKoala": {
         "title": "QR Koala",
-        "description": "QR code generator SaaS: dynamic codes for websites, menus, vCards, Wi-Fi and more, editable after printing, with scan analytics and paid plans."
+        "description": "QR code SaaS with active users. I built the product end to end: dynamic codes that stay editable after printing, scan analytics, Firebase auth and data, and Stripe subscription plans."
       },
       "turboHeadshots": {
         "title": "TurboHeadshots",
-        "description": "AI headshot generator: one selfie becomes studio-quality professional headshots in minutes, with a free watermarked preview before a one-time payment."
+        "description": "AI headshot product with active users: one selfie becomes a set of studio-quality headshots. I built the AI generation workflow, the watermarked free preview and the Stripe one-time checkout."
       },
       "passportPhoto": {
         "title": "Passport-Photo.US",
-        "description": "Online U.S. passport photos: a phone photo is resized, lit and given a white background to State Department rules, then checked by an expert before download."
+        "description": "Online U.S. passport photos with active users. I built the flow from phone upload through an AI workflow that processes the photo to State Department rules, an expert review step and Stripe checkout before download."
       },
       "interactiveCatalog": {
         "title": "Interactive Catalog",

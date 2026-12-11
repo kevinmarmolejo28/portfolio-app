@@ -19,7 +19,7 @@ export const PROJECTS: Project[] = [
       width: 1600,
       height: 1000,
     },
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Stripe"],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "AI workflows", "Stripe"],
     site: "https://www.turboheadshots.com",
   },
   {
@@ -32,12 +32,33 @@ export const PROJECTS: Project[] = [
       width: 1600,
       height: 1000,
     },
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Stripe"],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "AI workflows", "Stripe"],
     site: "https://www.passport-photo.us",
   },
   {
-    id: "interactive-catalog",
+    id: "myfreeqr",
     number: "04",
+    key: "myFreeQr",
+    media: { kind: "image", src: "/images/projects/myfreeqr.webp", width: 1600, height: 1000 },
+    technologies: ["HTML", "CSS", "Materialize", "JavaScript", "React", "Firebase"],
+    site: "https://myfreeqr.com",
+  },
+  {
+    id: "the-nft-generator",
+    number: "05",
+    key: "nftGenerator",
+    media: {
+      kind: "image",
+      src: "/images/projects/the-nft-generator.webp",
+      width: 1600,
+      height: 1000,
+    },
+    technologies: ["HTML", "CSS", "Tailwind", "JavaScript", "React", "Next.js", "Firebase"],
+    site: "https://the-nft-generator.com",
+  },
+  {
+    id: "interactive-catalog",
+    number: "06",
     key: "interactiveCatalog",
     media: {
       kind: "video",
@@ -48,7 +69,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "block-race",
-    number: "05",
+    number: "07",
     key: "blockRace",
     media: {
       kind: "video",
@@ -59,7 +80,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "hot-rod",
-    number: "06",
+    number: "08",
     key: "hotRod",
     media: {
       kind: "video",
@@ -67,26 +88,5 @@ export const PROJECTS: Project[] = [
       poster: "/images/projects/hot-rod-poster.webp",
     },
     technologies: ["Maya", "Photoshop", "Premiere"],
-  },
-  {
-    id: "myfreeqr",
-    number: "07",
-    key: "myFreeQr",
-    media: { kind: "image", src: "/images/projects/myfreeqr.webp", width: 1600, height: 1000 },
-    technologies: ["HTML", "CSS", "Materialize", "JavaScript", "React", "Firebase"],
-    site: "https://myfreeqr.com",
-  },
-  {
-    id: "the-nft-generator",
-    number: "08",
-    key: "nftGenerator",
-    media: {
-      kind: "image",
-      src: "/images/projects/the-nft-generator.webp",
-      width: 1600,
-      height: 1000,
-    },
-    technologies: ["HTML", "CSS", "Tailwind", "JavaScript", "React", "Next.js", "Firebase"],
-    site: "https://the-nft-generator.com",
   },
 ];

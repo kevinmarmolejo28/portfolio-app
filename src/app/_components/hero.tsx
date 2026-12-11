@@ -116,7 +116,7 @@ export function Hero({ yearsOfExperience }: HeroProps) {
             </Button>
           </div>
           <dl className="mt-6 flex gap-7 border-t border-border pt-4">
-            {(["years", "tech", "city"] as const).map((stat) => (
+            {(["years", "products", "city"] as const).map((stat) => (
               <div key={stat}>
                 <dd className="font-display text-[1.4rem] font-semibold leading-tight tabular">
                   {t(`stats.${stat}Value`, { years: yearsOfExperience })}
